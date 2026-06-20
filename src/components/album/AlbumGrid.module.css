@@ -49,6 +49,7 @@
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 var(--edge);
+  --portrait-ratio: auto;
 }
 
 /* ── Item ─────────────────────────────────────────────────────────────────── */
@@ -436,6 +437,7 @@
     flex-direction: column;
     gap: 1.5rem;
     padding: 0 clamp(1rem, 5vw, 2.5rem);
+    --portrait-ratio: 4 / 5;
   }
 
   /*

@@ -7,7 +7,7 @@ import styles from './AlbumGrid.module.css';
 /* ── Aspect ratios keyed by orientation ─────────────────────────────────── */
 const ASPECT_RATIO = {
     landscape: '16 / 10',
-    portrait: 'auto',
+    portrait: 'var(--portrait-ratio, auto)',
 };
 
 /* ── Icon sub-components ─────────────────────────────────────────────────── */
