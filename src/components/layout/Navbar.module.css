@@ -1,0 +1,103 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad-x);
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.5s var(--ease-film),
+    padding 0.4s var(--ease-film),
+    background 0.4s var(--ease-film),
+    opacity 0.4s var(--ease-film);
+  will-change: transform;
+}
+
+/* Scroll-driven states toggled by useNavScroll via plain class names. */
+.nav:global(.hidden-on-scroll) {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.nav:global(.shrink) {
+  padding: 0.55rem var(--pad-x);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+.logo img {
+  height: 34px;
+  width: auto;
+  transition: height 0.4s var(--ease-film);
+}
+.nav:global(.shrink) .logo img {
+  height: 28px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.links > a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  transition: color 0.3s var(--ease-out);
+}
+.links > a:hover {
+  color: var(--volt);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--volt) !important;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--volt);
+  border-radius: 2px;
+  transition:
+    background 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+.cta svg {
+  width: 13px;
+  height: 13px;
+}
+.cta:hover {
+  background: var(--volt);
+  color: var(--ink) !important;
+}
+
+@media (max-width: 680px) {
+  .logo img {
+    height: 27px;
+  }
+  .nav:global(.shrink) .logo img {
+    height: 24px;
+  }
+  /* Collapse to just the CTA on small screens, as in the original. */
+  .links > a:not(.cta) {
+    display: none;
+  }
+  .cta {
+    background: var(--volt);
+    color: var(--ink) !important;
+  }
+}

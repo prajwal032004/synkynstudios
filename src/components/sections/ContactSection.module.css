@@ -1,0 +1,54 @@
+.wrap {
+  position: relative;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  border-radius: 14px;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.4rem, 5vw, 3rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -40% 20% auto 20%;
+  height: 80%;
+  background: radial-gradient(
+    closest-side,
+    rgba(242, 213, 0, 0.16),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.h2 {
+  position: relative;
+  font-family: var(--display);
+  font-style: italic;
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  max-width: 20ch;
+  margin-bottom: 1rem;
+}
+.lede {
+  position: relative;
+  color: var(--bone-dim);
+  max-width: 52ch;
+  margin-bottom: 2rem;
+}
+
+.cta {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}

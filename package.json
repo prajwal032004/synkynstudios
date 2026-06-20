@@ -1,0 +1,25 @@
+{
+  "name": "synkyn-studios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SynKyn Studios — AI-native film & ad production house. Production-grade Next.js 15 rebuild.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "15.1.12",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "framer-motion": "11.18.0",
+    "gsap": "3.12.7",
+    "@studio-freight/lenis": "1.0.42"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.20",
+    "eslint": "9.18.0",
+    "eslint-config-next": "15.1.12"
+  }
+}

@@ -1,0 +1,41 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--volt);
+  margin-bottom: 1.1rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 14px;
+  height: 9px;
+  background: var(--volt);
+  clip-path: polygon(38% 0, 100% 0, 62% 100%, 0 100%);
+  flex: none;
+}
+
+.eyebrow::after {
+  content: '';
+  width: clamp(28px, 6vw, 54px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--volt), transparent);
+}
+
+/* Centred variant used by the contact section. */
+.center {
+  justify-content: center;
+}
+.center::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--volt) 50%,
+    transparent
+  );
+  width: clamp(40px, 10vw, 90px);
+}

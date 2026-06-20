@@ -1,0 +1,259 @@
+.hero {
+  position: relative;
+  height: 175vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  perspective-origin: 50% 44%;
+  overflow: hidden;
+}
+.sticky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 26vh;
+  background: linear-gradient(to bottom, transparent, #040404);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.frame {
+  position: relative;
+  width: 70vw;
+  max-width: 2600px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow:
+    0 50px 120px -30px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(24px, 2.6vw, 38px);
+  padding: 0 clamp(10px, 1.4vw, 18px);
+  background: #000;
+  font-family: var(--mono);
+  font-size: clamp(0.52rem, 0.66vw, 0.66rem);
+  letter-spacing: 0.12em;
+  color: #6b695c;
+  text-transform: uppercase;
+}
+.tc {
+  color: var(--volt);
+}
+.rec {
+  color: #ff3b30;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 2.39 / 1;
+  background: #040404;
+  overflow: hidden;
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.glare {
+  position: absolute;
+  inset: -25%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(4, 4, 4, 0.35) 0%,
+    rgba(4, 4, 4, 0.72) 70%,
+    rgba(4, 4, 4, 0.85) 100%
+  );
+  transform: none !important;
+  will-change: opacity;
+}
+.overlayInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 760px;
+  will-change: transform;
+}
+.logo {
+  display: inline-flex;
+  animation: heroPop 0.9s var(--ease-out) both;
+  filter: drop-shadow(0 0 40px rgba(242, 213, 0, 0.18));
+}
+.logo img {
+  width: min(330px, 46%);
+  height: auto;
+}
+
+@keyframes heroPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.value {
+  font-family: var(--display);
+  font-style: italic;
+  font-stretch: 112%;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--bone);
+  max-width: 30ch;
+}
+.value b {
+  color: var(--volt);
+  font-weight: 700;
+}
+
+.cta {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.prompt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(0.8rem, 2vw, 1.4rem) clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(to top, rgba(4, 4, 4, 0.92), transparent);
+  transform: none !important;
+  z-index: 4;
+}
+.promptInner {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 1vw, 0.78rem);
+  will-change: transform;
+}
+.promptLabel {
+  color: var(--volt);
+  flex: none;
+}
+.typed {
+  color: var(--bone-dim);
+  display: inline-flex;
+  align-items: center;
+}
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--volt);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cue {
+  position: absolute;
+  bottom: clamp(1.4rem, 4vh, 2.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  z-index: 6;
+  will-change: opacity;
+}
+.cueLine {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, var(--volt), transparent);
+  animation: cueDrop 1.8s var(--ease-film) infinite;
+  transform-origin: top;
+}
+@keyframes cueDrop {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* Hidden on mobile — the dedicated vertical hero takes over. */
+@media (max-width: 768px) {
+  .hero {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 100svh;
+  }
+  .sticky {
+    position: relative;
+  }
+  .logo {
+    animation: none;
+  }
+  .cueLine {
+    animation: none;
+  }
+}
